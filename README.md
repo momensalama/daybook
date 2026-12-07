@@ -2,7 +2,7 @@
 
 Daybook is a responsive journal with autosave, AI reflections, mood history, and questions about your past entries.
 
-[Open Daybook](https://daybook-momen.vercel.app)
+[Open Daybook](https://daybook.momensalama712.workers.dev)
 
 ![Daybook landing page with a sample journal entry](./public/overview.jpg)
 
@@ -79,6 +79,20 @@ npm run build
 ```
 
 For a hosted deployment, apply the Prisma migrations to the deployment database and generate the Prisma client before building.
+
+### Cloudflare Workers
+
+Generate the Prisma client and build the Worker with OpenNext.
+
+```sh
+npx prisma generate
+DAYBOOK_WORKERS_BUILD=1 npx opennextjs-cloudflare build
+npx opennextjs-cloudflare preview
+```
+
+Set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` in the build environment. Configure Worker secrets for `CLERK_SECRET_KEY`, `DATABASE_URL`, and `GROQ_API_KEY`. Use the existing hosted PostgreSQL database and a model endpoint reachable from Cloudflare. Add the Worker hostname to the appropriate Clerk instance before testing sign-in.
+
+After building with the production publishable key, deploy with `npx opennextjs-cloudflare deploy`. Keep secrets in Cloudflare's Worker settings.
 
 ## Credits
 

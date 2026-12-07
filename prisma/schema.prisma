@@ -7,6 +7,14 @@
 generator client {
   provider = "prisma-client-js"
   output   = "../app/generated/prisma"
+  engineType = "client"
+}
+
+generator workerClient {
+  provider   = "prisma-client"
+  output     = "../app/generated/prisma/workers"
+  engineType = "client"
+  runtime    = "cloudflare"
 }
 
 datasource db {

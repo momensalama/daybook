@@ -30,7 +30,7 @@ const passageLength = 2400;
 
 function createCompletion(request: Omit<ChatCompletionCreateParamsNonStreaming, "model">) {
   const baseURL = process.env.JOURNAL_AI_BASE_URL;
-  const client = new Groq({ baseURL, timeout: 45_000, maxRetries: 1 });
+  const client = new Groq({ baseURL, fetch: globalThis.fetch, timeout: 45_000, maxRetries: 1 });
   const body = { ...request, model };
   if (baseURL) return client.post<ChatCompletionCreateParamsNonStreaming, ChatCompletion>("/chat/completions", { body });
 
