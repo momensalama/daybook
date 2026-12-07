@@ -24,8 +24,8 @@ Daybook is a responsive journal with autosave, AI reflections, mood history, and
 You’ll need Node.js 22 or newer, a PostgreSQL database, a [Clerk development application](https://clerk.com/docs/guides/development/managing-environments), and a Groq API key or a local Ollama model.
 
 ```sh
-git clone https://github.com/momensalama/fullstack-nextjs-journal-ai-app.git
-cd fullstack-nextjs-journal-ai-app
+git clone https://github.com/momensalama/daybook.git
+cd daybook
 npm ci
 ```
 

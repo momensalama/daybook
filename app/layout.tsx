@@ -23,9 +23,9 @@ const serif = localFont({
 const description = "A journal to write about your day, track your mood, and revisit what you’ve written.";
 
 export const metadata: Metadata = {
-  title: { template: "%s | Daybook", default: "Daybook — A place to reflect" },
+  title: { template: "%s | Daybook", default: "Daybook" },
   description,
-  openGraph: { type: "website", title: "Daybook — A place to reflect", siteName: "Daybook", description },
+  openGraph: { type: "website", title: "Daybook", siteName: "Daybook", description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

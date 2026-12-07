@@ -73,7 +73,7 @@ export default async function Home() {
       <footer className="site-footer site-width">
         <Brand />
         <span>Made by Momen Salama</span>
-        <a className="text-link" href="https://github.com/momensalama/fullstack-nextjs-journal-ai-app">Source on GitHub <Icon name="arrow" size={15} /></a>
+        <a className="text-link" href="https://github.com/momensalama/daybook">Source on GitHub <Icon name="arrow" size={15} /></a>
       </footer>
     </div>
   );
