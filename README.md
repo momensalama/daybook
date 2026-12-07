@@ -2,7 +2,7 @@
 
 Daybook is a responsive journal with autosave, AI reflections, mood history, and questions about your past entries.
 
-[Open Daybook](https://fullstack-nextjs-journal-ai-app.vercel.app)
+[Open Daybook](https://daybook-momen.vercel.app)
 
 ![Daybook landing page with a sample journal entry](./public/overview.jpg)
 
