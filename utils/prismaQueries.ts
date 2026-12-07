@@ -6,24 +6,16 @@ import { getUserFromClerkID } from "./auth";
 export const createNewUser = async () => {
   const user = await currentUser();
 
-  if (!user) {
-    throw new Error("No authenticated user found");
-  }
+  if (!user) redirect("/sign-in");
 
-  const match = await prisma.user.findUnique({
-    where: {
-      clerkId: user.id,
-    },
+  const email = user.primaryEmailAddress?.emailAddress ?? user.emailAddresses[0]?.emailAddress;
+  if (!email) throw new Error("This account does not have an email address");
+
+  await prisma.user.upsert({
+    where: { clerkId: user.id },
+    update: {},
+    create: { clerkId: user.id, email },
   });
-
-  if (!match) {
-    await prisma.user.create({
-      data: {
-        clerkId: user.id,
-        email: user.emailAddresses[0]?.emailAddress as string,
-      },
-    });
-  }
   redirect("/journal");
 };
 
@@ -68,12 +60,13 @@ export const getAnalyses = async () => {
       userId: user.id,
     },
     orderBy: {
-      createdAt: "asc",
+      entry: { createdAt: "asc" },
     },
+    include: { entry: { select: { createdAt: true } } },
   });
 
   const sum = analyses.reduce((acc, curr) => acc + curr.sentimentScore, 0);
-  const average = Math.round(sum / analyses.length);
+  const average = analyses.length ? Number((sum / analyses.length).toFixed(1)) : null;
 
   return { analyses, average };
 };

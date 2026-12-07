@@ -9,6 +9,15 @@ export interface Entry {
 
 export type QaEntry = Pick<Entry, "id" | "content" | "createdAt">;
 
+export type Reflection =
+  | { status: "ready"; analysis: Analysis }
+  | { status: "empty" | "missing" | "pending" | "failed" | "changed" };
+
+export type JournalAnswer = {
+  answer: string;
+  sources: { id: string; title: string; date: string }[];
+};
+
 export interface Analysis {
   id: string;
   createdAt: Date;

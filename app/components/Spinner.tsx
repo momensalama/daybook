@@ -1,5 +1,3 @@
-function Spinner() {
-  return <div className="spinner"></div>;
+export default function Spinner() {
+  return <p className="page-spinner" role="status">Loading…</p>;
 }
-
-export default Spinner;

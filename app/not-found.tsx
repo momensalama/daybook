@@ -1,19 +1,11 @@
 import Link from "next/link";
 
-function NotFound() {
+export default function NotFound() {
   return (
-    <main className="text-center space-y-6 mt-4">
-      <h1 className="text-3xl font-semibold">
-        This page could not be found :(
-      </h1>
-      <Link
-        href="/"
-        className="inline-block bg-accent-500 text-primary-800 px-6 py-3 text-lg underline"
-      >
-        Go back home
-      </Link>
+    <main className="status-page site-width">
+      <h1>Page not found.</h1>
+      <p>This page may have moved or been deleted.</p>
+      <Link href="/" className="button button-primary">Back to Daybook</Link>
     </main>
   );
 }
-
-export default NotFound;

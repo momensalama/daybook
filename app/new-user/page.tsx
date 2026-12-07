@@ -1,16 +1,5 @@
-import { createNewUser } from "../../utils/prismaQueries";
-import Spinner from "../components/Spinner";
-import { redirect } from "next/navigation";
+import { createNewUser } from "@/utils/prismaQueries";
 
-const NewUser = async () => {
-  try {
-    await createNewUser();
-  } catch (error) {
-    console.error("Error creating new user:", error);
-    redirect("/sign-in");
-  }
-
-  return <Spinner />;
-};
-
-export default NewUser;
+export default async function NewUser() {
+  await createNewUser();
+}

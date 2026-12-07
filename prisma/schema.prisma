@@ -36,8 +36,16 @@ model JournalEntry {
   content String
 
   analysis Analysis?
+  reflectionStatus ReflectionStatus?
+  reflectionStartedAt DateTime?
 
   @@unique([userId,id])
+}
+
+enum ReflectionStatus {
+  PENDING
+  READY
+  FAILED
 }
 
 model Analysis {

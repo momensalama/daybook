@@ -1,23 +1,14 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-interface CreateEntryBtnProps {
-  pendingLabel: string;
-  label: string;
-}
+import Icon from "./Icon";
 
-export default function CreateEntryBtn({
-  pendingLabel,
-  label,
-}: CreateEntryBtnProps) {
+export default function CreateEntryBtn() {
   const { pending } = useFormStatus();
 
   return (
-    <button
-      className="text-3xl cursor-pointer px-4 py-5 sm:p-6 w-full"
-      disabled={pending}
-    >
-      {pending ? pendingLabel : label}
+    <button className="button button-primary" type="submit" disabled={pending}>
+      <Icon name="plus" size={18} /> {pending ? "Creating entry…" : "New entry"}
     </button>
   );
 }

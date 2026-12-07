@@ -1,7 +1,5 @@
 import Spinner from "./components/Spinner";
 
-function loading() {
-  return <Spinner />;
+export default function Loading() {
+  return <div className="site-width"><Spinner /></div>;
 }
-
-export default loading;

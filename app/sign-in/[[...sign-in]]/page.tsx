@@ -1,22 +1,16 @@
 import { SignIn } from "@clerk/nextjs";
+import AuthLayout, { authAppearance } from "@/app/components/AuthLayout";
+import DemoSignIn from "@/app/components/DemoSignIn";
 
-export default function Page() {
+export const metadata = { title: "Sign in", robots: { index: false, follow: false } };
+
+export default function SignInPage() {
+  const email = process.env.DAYBOOK_DEMO_EMAIL;
+  const password = process.env.DAYBOOK_DEMO_PASSWORD;
+
   return (
-    <section className="flex h-screen w-screen items-center justify-center">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold">Password: test123</h1>
-        <SignIn
-          appearance={{
-            elements: {
-              formButtonPrimary: "bg-slate-500 hover:bg-slate-400",
-              footerActionLink: "text-slate-500 hover:text-slate-400",
-            },
-          }}
-          initialValues={{
-            emailAddress: "momen+clerk_test@example.com",
-          }}
-        />
-      </div>
-    </section>
+    <AuthLayout title="Welcome back." description="Sign in to pick up where you left off.">
+      {email && password && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test_") ? <DemoSignIn email={email} password={password} /> : <SignIn appearance={authAppearance} />}
+    </AuthLayout>
   );
 }

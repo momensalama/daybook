@@ -1,40 +1,46 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./redesign.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = localFont({
+  src: "./fonts/dm-sans.woff2",
+  weight: "400 700",
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const serif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", style: "normal", weight: "400" },
+    { path: "./fonts/instrument-serif-italic.woff2", style: "italic", weight: "400" },
+  ],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const description = "A journal to write about your day, track your mood, and revisit what you’ve written.";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s / The Journal app.",
-    default: "The best Journal app, period.",
-  },
-  description: "A simple journaling app to keep your thoughts organized.",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://fullstack-next-js-v14.vercel.app",
-    siteName: "The Journal app",
-    description: "A simple journaling app to keep your thoughts organized.",
-  },
+  title: { template: "%s | Daybook", default: "Daybook — A place to reflect" },
+  description,
+  openGraph: { type: "website", title: "Daybook — A place to reflect", siteName: "Daybook", description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ClerkProvider>
-      <html lang="en" className="h-full">
-        <body
-          className={`${inter.className} h-full bg-white`}
-          suppressHydrationWarning
+    <html lang="en">
+      <body className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+        <ClerkProvider
+          signInUrl="/sign-in"
+          signUpUrl="/sign-up"
+          signInFallbackRedirectUrl="/new-user"
+          signUpFallbackRedirectUrl="/new-user"
         >
-          <main className="h-full">{children}</main>
-        </body>
-      </html>
-    </ClerkProvider>
+          {children}
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }

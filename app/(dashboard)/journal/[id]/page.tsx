@@ -1,39 +1,15 @@
 import Editor from "@/app/components/Editor";
-import { getEntry } from "../../../../utils/prismaQueries";
+import { getEntry } from "@/utils/prismaQueries";
+import { reflectionForEntry } from "@/utils/reflection";
+import { notFound } from "next/navigation";
 
-export async function generateMetadata(props: {
-  params: Promise<{ id: string }>;
-}) {
-  const params = await props.params;
-  const entry = await getEntry(params.id);
+export const metadata = { title: "Entry" };
 
-  return {
-    title: `Entry ${entry?.id?.slice(0, 8)}`,
-    description: entry?.analysis?.summary,
-  };
+export default async function JournalEditorPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const entry = await getEntry(id);
+
+  if (!entry) notFound();
+
+  return <Editor key={entry.id} entry={entry} initialReflection={reflectionForEntry(entry)} />;
 }
-
-const JournalEditorPage = async (props: {
-  params: Promise<{ id: string }>;
-}) => {
-  const params = await props.params;
-  const entry = await getEntry(params.id);
-
-  // Serialize the entry data
-  const serializedEntry = {
-    ...entry,
-    createdAt: entry?.createdAt.toISOString(),
-    updatedAt: entry?.updatedAt.toISOString(),
-    analysis: entry?.analysis
-      ? {
-          ...entry.analysis,
-          createdAt: entry.analysis.createdAt.toISOString(),
-          updatedAt: entry.analysis.updatedAt.toISOString(),
-        }
-      : null,
-  };
-
-  return <Editor entry={serializedEntry} />;
-};
-
-export default JournalEditorPage;
